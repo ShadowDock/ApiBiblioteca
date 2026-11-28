@@ -1,0 +1,55 @@
+package com.practiceTaks.ApiBiblioteca.controller;
+
+import com.practiceTaks.ApiBiblioteca.dtos.request.BookRequest;
+import com.practiceTaks.ApiBiblioteca.dtos.response.BookResponse;
+import com.practiceTaks.ApiBiblioteca.service.BookService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
+import java.util.List;
+
+@RestController
+@RequestMapping("/books")
+@RequiredArgsConstructor
+public class BookController {
+    private final BookService bookService;
+
+    @GetMapping
+    public ResponseEntity<List<BookResponse>> findAll() {
+        return ResponseEntity.ok(bookService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<BookResponse> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(bookService.findById(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<BookResponse> create(@RequestBody @Valid BookRequest bookRequest) {
+        BookResponse book = bookService.create(bookRequest);
+
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(book.id())
+                .toUri();
+
+        return ResponseEntity.created(location).body(book);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<BookResponse> update(@PathVariable Long id,
+                                               @RequestBody @Valid BookRequest bookRequest) {
+        return ResponseEntity.ok(bookService.update(id, bookRequest));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteById(@PathVariable Long id) {
+        bookService.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+}

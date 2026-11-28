@@ -60,7 +60,7 @@ public class CategoryService {
         categoryRepository.delete(category);
     }
 
-    private Category findCategoryOrThrow(Long id) {
+    public Category findCategoryOrThrow(Long id) {
         return categoryRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Category " + id + " not found"));
     }

@@ -51,7 +51,7 @@ public class AuthorService {
         authorRepository.delete(author);
     }
 
-    private Author findAuthorOrThrow(Long id) {
+    public Author findAuthorOrThrow(Long id) {
         return authorRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Author not found"));
     }
