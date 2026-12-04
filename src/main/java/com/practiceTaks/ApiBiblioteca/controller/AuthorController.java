@@ -3,8 +3,10 @@ package com.practiceTaks.ApiBiblioteca.controller;
 import com.practiceTaks.ApiBiblioteca.dtos.mapper.AuthorMapper;
 import com.practiceTaks.ApiBiblioteca.dtos.request.AuthorRequest;
 import com.practiceTaks.ApiBiblioteca.dtos.response.AuthorResponse;
+import com.practiceTaks.ApiBiblioteca.dtos.response.BookResponse;
 import com.practiceTaks.ApiBiblioteca.repository.AuthorRepository;
 import com.practiceTaks.ApiBiblioteca.service.AuthorService;
+import com.practiceTaks.ApiBiblioteca.service.BookService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +21,12 @@ import java.util.List;
 @RequestMapping("/authors")
 public class AuthorController {
     private final AuthorService authorService;
+    private final BookService bookService;
+
+    @GetMapping("/{id}/books")
+    public ResponseEntity<List<BookResponse>> findAllBooksByAuthorId(@PathVariable Long id){
+        return ResponseEntity.ok(bookService.findAllBooksByAuthorId(id));
+    }
 
     @GetMapping
     public ResponseEntity<List<AuthorResponse>> findAll() {
