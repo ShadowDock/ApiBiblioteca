@@ -7,6 +7,7 @@ import com.practiceTaks.ApiBiblioteca.dtos.request.CategoryRequest;
 import com.practiceTaks.ApiBiblioteca.dtos.response.CategoryResponse;
 import com.practiceTaks.ApiBiblioteca.exception.BusinessException;
 import com.practiceTaks.ApiBiblioteca.exception.ResourceNotFoundException;
+import com.practiceTaks.ApiBiblioteca.repository.BookRepository;
 import com.practiceTaks.ApiBiblioteca.repository.CategoryRepository;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ import java.util.List;
 public class CategoryService {
     private final CategoryRepository categoryRepository;
     private final CategoryMapper categoryMapper;
+    private final BookRepository bookRepository;
 
 
     public List<CategoryResponse> findAll() {
@@ -57,6 +59,11 @@ public class CategoryService {
     @Transactional
     public void delete(Long id) {
         Category category = findCategoryOrThrow(id);
+
+        if (bookRepository.existsByCategoryId(category.getId())) {
+            throw new BusinessException("Category " + category.getId() + " is used by books and cannot be deleted");
+        }
+
         categoryRepository.delete(category);
     }
 

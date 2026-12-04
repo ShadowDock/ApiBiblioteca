@@ -28,6 +28,16 @@ public class BookService {
     private final BookMapper bookMapper;
 
     @Transactional(readOnly = true)
+    public List<BookResponse> findAllBooksByAuthorId(Long authorId) {
+        authorService.findAuthorOrThrow(authorId);
+
+        return bookRepository.findByAuthorId(authorId)
+                .stream()
+                .map(bookMapper::toResponse)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
     public BookResponse findById(Long id) {
         Book book = findBookOrThrow(id);
         return bookMapper.toResponse(book);
