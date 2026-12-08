@@ -12,6 +12,8 @@ import com.practiceTaks.ApiBiblioteca.repository.AuthorRepository;
 import com.practiceTaks.ApiBiblioteca.repository.BookRepository;
 import com.practiceTaks.ApiBiblioteca.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,10 +46,9 @@ public class BookService {
     }
 
     @Transactional(readOnly = true)
-    public List<BookResponse> findAll() {
-        return bookRepository.findAll().stream()
-                .map(bookMapper::toResponse)
-                .toList();
+    public Page<BookResponse> findAll(Pageable pageable) {
+        return bookRepository.findAll(pageable)
+                .map(bookMapper::toResponse);
     }
 
     @Transactional

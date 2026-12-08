@@ -5,12 +5,15 @@ import com.practiceTaks.ApiBiblioteca.dtos.response.BookResponse;
 import com.practiceTaks.ApiBiblioteca.service.BookService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import java.util.List;
 
 @RestController
 @RequestMapping("/books")
@@ -19,8 +22,8 @@ public class BookController {
     private final BookService bookService;
 
     @GetMapping
-    public ResponseEntity<List<BookResponse>> findAll() {
-        return ResponseEntity.ok(bookService.findAll());
+    public ResponseEntity<Page<BookResponse>> findAll(@ParameterObject @PageableDefault(size = 10) Pageable pageable) {
+        return ResponseEntity.ok(bookService.findAll(pageable));
     }
 
     @GetMapping("/{id}")
