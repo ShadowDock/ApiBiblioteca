@@ -10,8 +10,12 @@ import com.practiceTaks.ApiBiblioteca.exception.BusinessException;
 import com.practiceTaks.ApiBiblioteca.exception.ResourceNotFoundException;
 import com.practiceTaks.ApiBiblioteca.repository.AuthorRepository;
 import com.practiceTaks.ApiBiblioteca.repository.BookRepository;
+import com.practiceTaks.ApiBiblioteca.repository.BookSpecifications;
 import com.practiceTaks.ApiBiblioteca.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,10 +48,16 @@ public class BookService {
     }
 
     @Transactional(readOnly = true)
-    public List<BookResponse> findAll() {
-        return bookRepository.findAll().stream()
-                .map(bookMapper::toResponse)
-                .toList();
+    public Page<BookResponse> findAll(String title, Long authorId, Long categoryId, Pageable pageable) {
+        Specification<Book> spec = Specification.allOf(
+                BookSpecifications.titleContains(title),
+                BookSpecifications.hasAuthor(authorId),
+                BookSpecifications.hasCategories(categoryId)
+        );
+
+
+        return bookRepository.findAll(spec, pageable)
+                .map(bookMapper::toResponse);
     }
 
     @Transactional

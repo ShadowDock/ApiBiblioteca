@@ -60,7 +60,7 @@ public class CategoryService {
     public void delete(Long id) {
         Category category = findCategoryOrThrow(id);
 
-        if (bookRepository.existsByCategoryId(category.getId())) {
+        if (bookRepository.existsByCategoriesId(category.getId())) {
             throw new BusinessException("Category " + category.getId() + " is used by books and cannot be deleted");
         }
 
