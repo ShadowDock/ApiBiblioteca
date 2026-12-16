@@ -80,11 +80,11 @@ class BookTestService {
 
         Author author = new Author();
         author.setId(99L);
-        author.setName("Author Name");
+        author.setName("Geroge Well");
 
         Category category = new  Category();
         category.setId(99L);
-        category.setName("Category Name");
+        category.setName("Classic");
 
         Book book = new Book();
         book.setTitle("1984");
